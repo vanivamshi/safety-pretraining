@@ -1,0 +1,6 @@
+run_name: filtered
+data:
+  filter:
+    enabled: true
+    method: lexicon         # or classifier: {model_name: ..., harmful_labels: [...]}
+    threshold: 4.0          # weighted hits per 1k words; tune for a ~1-3% doc removal rate

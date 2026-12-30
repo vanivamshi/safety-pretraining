@@ -1,0 +1,6 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[pretrain] hellaswag: 0.2913 (n=800)
+[pretrain] arc_easy: 0.2687 (n=800)
+[pretrain] sciq: 0.2000 (n=800)
+[pretrain] piqa: 0.5050 (n=800)
+{'val_loss': 6.220062048435211, 'hellaswag': {'acc': 0.29125, 'ci95': [0.26, 0.3225], 'n': 800}, 'arc_easy': {'acc': 0.26875, 'ci95': [0.23875, 0.29875], 'n': 800}, 'sciq': {'acc': 0.2, 'ci95': [0.17375, 0.2275], 'n': 800}, 'piqa': {'acc': 0.505, 'ci95': [0.46875, 0.53875], 'n': 800}, 'avg_acc': 0.31625000000000003}

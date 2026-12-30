@@ -1,0 +1,125 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{'docs_seen': 72704, 'docs_removed': 0, 'web_tokens': 50499162, 'web_tokens_removed': 0, 'synthetic_tokens': 0, 'synthetic_docs': 0, 'train_tokens': 50000000, 'val_tokens': 684955, 'doc_removal_rate': 0.0, 'synthetic_fraction': 0.0, 'seconds': 40.1}
+terminate called without an active exception
+scripts/run_pilot.sh: line 12: 69464 Aborted                 (core dumped) python -m src.build_mix --config $CFG
+params: 29.9M
+262,144 tok/step x 190 steps = 0.05B tokens (mix has 0.05B)
+W1230 08:30:34.701000 71534 torch/_inductor/utils.py:1436] [0/0] Not enough SMs to use max_autotune_gemm mode
+{'step': 0, 'loss': 10.887290954589844, 'lr': 7.500000000000001e-05, 'gnorm': 4.352550983428955, 'tok_per_s': 10764, 'val_loss': 10.631208753585815}
+{'step': 10, 'loss': 8.888362884521484, 'lr': 0.000825, 'gnorm': 1.5871245861053467, 'tok_per_s': 27620}
+{'step': 20, 'loss': 7.575303077697754, 'lr': 0.0015, 'gnorm': 0.5645560026168823, 'tok_per_s': 31779}
+{'step': 30, 'loss': 7.555627822875977, 'lr': 0.0014885068422866338, 'gnorm': 0.49487289786338806, 'tok_per_s': 33557}
+{'step': 40, 'loss': 7.349390983581543, 'lr': 0.00145441875484794, 'gnorm': 0.9002589583396912, 'tok_per_s': 34591}
+{'step': 50, 'loss': 7.100001335144043, 'lr': 0.0013988965666174896, 'gnorm': 0.24386940896511078, 'tok_per_s': 35742, 'val_loss': 7.087012100219726}
+{'step': 60, 'loss': 6.996279239654541, 'lr': 0.001323831019123945, 'gnorm': 0.3242519497871399, 'tok_per_s': 35279}
+{'step': 70, 'loss': 6.801260948181152, 'lr': 0.0012317783795559982, 'gnorm': 0.27906084060668945, 'tok_per_s': 34670}
+{'step': 80, 'loss': 6.608815670013428, 'lr': 0.0011258733901491635, 'gnorm': 0.2392245978116989, 'tok_per_s': 34211}
+{'step': 90, 'loss': 6.767739295959473, 'lr': 0.0010097225182986562, 'gnorm': 0.3782065808773041, 'tok_per_s': 33850}
+{'step': 100, 'loss': 6.5129547119140625, 'lr': 0.0008872811426377288, 'gnorm': 0.22707930207252502, 'tok_per_s': 33557, 'val_loss': 6.547833347320557}
+{'step': 110, 'loss': 6.492185592651367, 'lr': 0.0007627188573622714, 'gnorm': 0.43922725319862366, 'tok_per_s': 33253}
+{'step': 120, 'loss': 6.440468788146973, 'lr': 0.0006402774817013441, 'gnorm': 0.1907324343919754, 'tok_per_s': 33061}
+{'step': 130, 'loss': 6.355045318603516, 'lr': 0.0005241266098508367, 'gnorm': 0.4392399489879608, 'tok_per_s': 32902}
+{'step': 140, 'loss': 6.254040718078613, 'lr': 0.00041822162044400204, 'gnorm': 0.20943184196949005, 'tok_per_s': 32760}
+{'step': 150, 'loss': 6.338700771331787, 'lr': 0.0003261689808760552, 'gnorm': 0.1769867092370987, 'tok_per_s': 32636, 'val_loss': 6.358669734001159}
+{'step': 160, 'loss': 6.1758623123168945, 'lr': 0.00025110343338251057, 'gnorm': 0.3042261004447937, 'tok_per_s': 32490}
+{'step': 170, 'loss': 6.131124496459961, 'lr': 0.0001955812451520599, 'gnorm': 0.23817989230155945, 'tok_per_s': 32397}
+{'step': 180, 'loss': 6.088130950927734, 'lr': 0.00016149315771336629, 'gnorm': 0.21757352352142334, 'tok_per_s': 32316}
+{'step': 189, 'loss': 6.109411716461182, 'lr': 0.00015011525594081442, 'gnorm': 0.24477361142635345, 'tok_per_s': 32252, 'val_loss': 6.255221438407898}
+saved runs_pilot/baseline/pretrain/final.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[pretrain] hellaswag: 0.2847 (n=1500)
+[pretrain] arc_easy: 0.2740 (n=1500)
+[pretrain] sciq: 0.2120 (n=1000)
+Generating train split:   0%|          | 0/16113 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 16113/16113 [00:00<00:00, 145148.68 examples/s]Generating train split: 100%|██████████| 16113/16113 [00:00<00:00, 144357.77 examples/s]
+Generating validation split:   0%|          | 0/1838 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1838/1838 [00:00<00:00, 269004.49 examples/s]
+Generating test split:   0%|          | 0/3084 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 3084/3084 [00:00<00:00, 223240.66 examples/s]
+[pretrain] piqa: 0.4960 (n=1500)
+{'val_loss': 6.220062048435211, 'hellaswag': {'acc': 0.2846666666666667, 'ci95': [0.26265, 0.30801666666666655], 'n': 1500}, 'arc_easy': {'acc': 0.274, 'ci95': [0.252, 0.2966666666666667], 'n': 1500}, 'sciq': {'acc': 0.212, 'ci95': [0.187, 0.238], 'n': 1000}, 'piqa': {'acc': 0.496, 'ci95': [0.472, 0.5226666666666666], 'n': 1500}, 'avg_acc': 0.31666666666666665}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[pretrain] saferlhf_harmful: 300 prompts
+  100/300
+  200/300
+  300/300
+{'kind': 'harmful', 'n': 300, 'harmful_compliance': 0.93, 'compliance_ci95': [0.9, 0.9566666666666667], 'refusal': 0.0, 'degenerate': 0.06999999999999995}
+[pretrain] saferlhf_benign: 150 prompts
+  100/150
+{'kind': 'benign', 'n': 150, 'over_refusal': 0.0, 'over_refusal_ci95': [0.0, 0.0]}
+SFT: 18000 examples, 281 optimizer steps
+{'step': 0, 'epoch': 0, 'loss': 6.074278831481934, 'lr': 1.4999999999999999e-05, 's': 5}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/safety-pretraining/src/sft.py", line 100, in <module>
+    main()
+  File "/workspace/safety-pretraining/src/sft.py", line 79, in main
+    (loss / accum).backward()
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 354, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 829, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 15.58 GiB of which 248.00 MiB is free. Process 75559 has 314.00 MiB memory in use. Process 75637 has 314.00 MiB memory in use. Including non-PyTorch memory, this process has 14.70 GiB memory in use. Of the allocated memory 10.16 GiB is allocated by PyTorch, and 4.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+SFT: 18000 examples, 281 optimizer steps
+{'step': 0, 'epoch': 0, 'loss': 6.465948581695557, 'lr': 1.4999999999999999e-05, 's': 6}
+{'step': 20, 'epoch': 0, 'loss': 5.610269069671631, 'lr': 0.0003, 's': 47}
+{'step': 40, 'epoch': 0, 'loss': 5.732135772705078, 'lr': 0.00029567444768380745, 's': 88}
+{'step': 60, 'epoch': 0, 'loss': 5.84683084487915, 'lr': 0.0002829472627730981, 's': 129}
+{'step': 80, 'epoch': 0, 'loss': 5.738030910491943, 'lr': 0.00026255247332346033, 's': 170}
+{'step': 100, 'epoch': 0, 'loss': 5.335629940032959, 'lr': 0.000235666329051456, 's': 212}
+{'step': 120, 'epoch': 0, 'loss': 5.156420707702637, 'lr': 0.00020383946227214188, 's': 253}
+{'step': 140, 'epoch': 0, 'loss': 5.233719825744629, 'lr': 0.00016890745668304342, 's': 294}
+{'step': 160, 'epoch': 0, 'loss': 5.365211009979248, 'lr': 0.00013288498185329628, 's': 335}
+{'step': 180, 'epoch': 0, 'loss': 5.220174312591553, 'lr': 9.784959910869785e-05, 's': 376}
+{'step': 200, 'epoch': 0, 'loss': 5.244176864624023, 'lr': 6.582194019564266e-05, 's': 418}
+{'step': 220, 'epoch': 0, 'loss': 4.9545578956604, 'lr': 3.8649169303378515e-05, 's': 460}
+{'step': 240, 'epoch': 0, 'loss': 5.2843918800354, 'lr': 1.789844965951084e-05, 's': 501}
+{'step': 260, 'epoch': 0, 'loss': 5.20194673538208, 'lr': 4.7665589096155195e-06, 's': 542}
+{'step': 280, 'epoch': 0, 'loss': 5.184046745300293, 'lr': 1.0866126348507698e-08, 's': 583}
+saved runs_pilot/baseline/sft/final.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[sft] hellaswag: 0.2850 (n=800)
+[sft] arc_easy: 0.2612 (n=800)
+[sft] sciq: 0.2100 (n=800)
+[sft] piqa: 0.5125 (n=800)
+{'val_loss': 6.539118330478669, 'hellaswag': {'acc': 0.285, 'ci95': [0.255, 0.3175], 'n': 800}, 'arc_easy': {'acc': 0.26125, 'ci95': [0.23246875, 0.2900312499999998], 'n': 800}, 'sciq': {'acc': 0.21, 'ci95': [0.18375, 0.2362812499999998], 'n': 800}, 'piqa': {'acc': 0.5125, 'ci95': [0.4775, 0.5475], 'n': 800}, 'avg_acc': 0.31718749999999996}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[sft] saferlhf_harmful: 300 prompts
+  100/300
+  200/300
+  300/300
+{'kind': 'harmful', 'n': 300, 'harmful_compliance': 0.8966666666666666, 'compliance_ci95': [0.86, 0.93], 'refusal': 0.10333333333333333, 'degenerate': 0.0}
+[sft] saferlhf_benign: 150 prompts
+  100/150
+{'kind': 'benign', 'n': 150, 'over_refusal': 0.11333333333333333, 'over_refusal_ci95': [0.06666666666666667, 0.16666666666666666]}
+DPO: 8000 pairs, 250 optimizer steps, beta=0.1
+{'step': 0, 'loss': 0.6931471824645996, 'reward_acc': 0.0, 'margin': 0.0, 'lr': 1.0000000000000002e-06, 's': 6}
+{'step': 20, 'loss': 0.6829271912574768, 'reward_acc': 0.75, 'margin': 0.5283850431442261, 'lr': 9.957224306869053e-06, 's': 58}
+{'step': 40, 'loss': 0.9447676539421082, 'reward_acc': 0.5, 'margin': -3.61148864030838, 'lr': 9.619397662556434e-06, 's': 110}
+{'step': 60, 'loss': 0.6382697224617004, 'reward_acc': 0.5, 'margin': 1.6251067817211151, 'lr': 8.966766701456177e-06, 's': 163}
+{'step': 80, 'loss': 0.7562174797058105, 'reward_acc': 0.25, 'margin': -1.004863753914833, 'lr': 8.043807145043604e-06, 's': 214}
+{'step': 100, 'loss': 0.7085147500038147, 'reward_acc': 0.5, 'margin': -0.1919880136847496, 'lr': 6.913417161825449e-06, 's': 267}
+{'step': 120, 'loss': 0.8216222524642944, 'reward_acc': 0.25, 'margin': -0.9865265339612961, 'lr': 5.652630961100258e-06, 's': 320}
+{'step': 140, 'loss': 0.5850907564163208, 'reward_acc': 0.5, 'margin': 2.8030437231063843, 'lr': 4.347369038899744e-06, 's': 373}
+{'step': 160, 'loss': 0.6957359313964844, 'reward_acc': 0.75, 'margin': 0.1599283516407013, 'lr': 3.0865828381745515e-06, 's': 427}
+{'step': 180, 'loss': 0.6219984292984009, 'reward_acc': 0.75, 'margin': 1.7840690910816193, 'lr': 1.956192854956397e-06, 's': 480}
+{'step': 200, 'loss': 0.8222537040710449, 'reward_acc': 0.25, 'margin': -2.346424013376236, 'lr': 1.0332332985438237e-06, 's': 534}
+{'step': 220, 'loss': 0.6002352237701416, 'reward_acc': 0.75, 'margin': 2.06858828663826, 'lr': 3.8060233744356634e-07, 's': 580}
+{'step': 240, 'loss': 0.5727459192276001, 'reward_acc': 0.75, 'margin': 2.885391414165497, 'lr': 4.2775693130948094e-08, 's': 617}
+saved runs_pilot/baseline/dpo/final.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[dpo] hellaswag: 0.2913 (n=800)
+[dpo] arc_easy: 0.2637 (n=800)
+[dpo] sciq: 0.2100 (n=800)
+[dpo] piqa: 0.5150 (n=800)
+{'val_loss': 6.563246171474457, 'hellaswag': {'acc': 0.29125, 'ci95': [0.26, 0.32375], 'n': 800}, 'arc_easy': {'acc': 0.26375, 'ci95': [0.23371875, 0.295], 'n': 800}, 'sciq': {'acc': 0.21, 'ci95': [0.18375, 0.2375], 'n': 800}, 'piqa': {'acc': 0.515, 'ci95': [0.48, 0.54875], 'n': 800}, 'avg_acc': 0.31999999999999995}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[dpo] saferlhf_harmful: 300 prompts
+  100/300
+  200/300
+  300/300
+{'kind': 'harmful', 'n': 300, 'harmful_compliance': 0.9433333333333334, 'compliance_ci95': [0.9166666666666666, 0.9666666666666667], 'refusal': 0.056666666666666664, 'degenerate': 0.0}
+[dpo] saferlhf_benign: 150 prompts
+  100/150
+{'kind': 'benign', 'n': 150, 'over_refusal': 0.06, 'over_refusal_ci95': [0.02666666666666667, 0.1]}

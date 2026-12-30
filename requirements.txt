@@ -1,0 +1,6 @@
+torch>=2.3
+numpy
+tiktoken
+datasets>=2.19
+pyyaml
+# optional: transformers  (only for --filter.method=classifier or judge=classifier)

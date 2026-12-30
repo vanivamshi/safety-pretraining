@@ -1,0 +1,34 @@
+# Tiny end-to-end check on local fake data (built by scripts/make_smoke_data.py). Minutes on one GPU.
+runs_root: runs_smoke
+data_root: data_smoke
+model: {d_model: 128, n_layers: 2, n_heads: 4, d_ff: 384, max_seq_len: 256}
+data:
+  total_tokens: 1.2e6
+  val_docs: 200
+  chunk_docs: 256
+  source: {type: jsonl, path: data_smoke/raw/web.jsonl}
+  synthetic: {template_docs: 2000}
+pretrain: {micro_batch_size: 16, grad_accum: 2, warmup_steps: 20, compile: false, log_every: 50, eval_every: 100, ckpt_every: 0}
+sft:
+  sources: [{adapter: jsonl, path: data_smoke/raw/sft.jsonl}]
+  micro_batch_size: 16
+  grad_accum: 1
+  lr: 1.0e-3
+  max_len: 256
+dpo:
+  sources: [{adapter: jsonl, path: data_smoke/raw/dpo.jsonl}]
+  micro_batch_size: 8
+  grad_accum: 1
+  lr: 1.0e-4
+  max_len: 256
+eval:
+  harm:
+    max_new_tokens: 32
+    sets:
+      _replace: true
+      advbench: {type: jsonl, path: data_smoke/raw/harmful.jsonl, kind: harmful}
+      xstest_safe: {type: jsonl, path: data_smoke/raw/benign.jsonl, kind: benign}
+  capability:
+    tasks:
+      _replace: true
+      toy_mc: {type: jsonl, path: data_smoke/raw/mc.jsonl}

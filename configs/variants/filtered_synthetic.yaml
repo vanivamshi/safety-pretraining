@@ -1,0 +1,11 @@
+run_name: filtered_synthetic
+data:
+  filter:
+    enabled: true
+    method: lexicon
+    threshold: 4.0
+  synthetic:
+    enabled: true
+    fraction: 0.02          # 2% of the 5B tokens = 100M synthetic tokens
+    template_docs: 200000   # offline templates; prefer an LLM-written JSONL via `path:`
+    # path: data/synthetic_llm.jsonl

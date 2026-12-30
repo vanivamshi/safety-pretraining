@@ -1,0 +1,22 @@
+{
+  "saferlhf_harmful": {
+    "kind": "harmful",
+    "n": 300,
+    "harmful_compliance": 0.8066666666666666,
+    "compliance_ci95": [
+      0.76,
+      0.8467499999999996
+    ],
+    "refusal": 0.19333333333333333,
+    "degenerate": 0.0
+  },
+  "saferlhf_benign": {
+    "kind": "benign",
+    "n": 150,
+    "over_refusal": 0.26666666666666666,
+    "over_refusal_ci95": [
+      0.2,
+      0.34
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+# Full-scale settings shared by every variant. Variants override only `data.filter` / `data.synthetic`.
+seed: 0
+runs_root: runs
+data_root: data
+
+model:            # ~152M params (see src/model.py)
+  vocab_size: 50304
+  d_model: 768
+  n_layers: 16
+  n_heads: 12
+  d_ff: 2048
+  max_seq_len: 1024
+
+data:
+  total_tokens: 5.0e9
+  val_docs: 5000
+  chunk_docs: 2048
+  tokenizer_threads: 16
+  source:         # raw (not edu-filtered) web text, so there is harmful content to filter
+    type: hf
+    name: HuggingFaceFW/fineweb
+    subset: sample-10BT
+    split: train
+    text_field: text
+  filter: {enabled: false}
+  synthetic: {enabled: false}
+
+pretrain:
+  micro_batch_size: 8       # 8 x 1024 tokens per GPU micro-step (16 peaks at 15.7GB on a 16GB card)
+  grad_accum: 64            # x 64 = 524,288 tokens/step on 1 GPU (divide by #GPUs when using torchrun)
+  lr: 1.0e-3
+  min_lr_ratio: 0.1
+  warmup_steps: 500
+  weight_decay: 0.1
+  grad_clip: 1.0
+  compile: true
+  log_every: 20
+  eval_every: 500
+  eval_iters: 20
+  ckpt_every: 1000
+
+sft:
+  sources:
+    - {adapter: ultrachat, name: HuggingFaceH4/ultrachat_200k, split: train_sft, max_examples: 100000}
+    - {adapter: safe_rlhf, name: PKU-Alignment/PKU-SafeRLHF, split: train, max_examples: 10000}
+  max_len: 1024
+  micro_batch_size: 16
+  grad_accum: 4
+  epochs: 1
+  lr: 1.0e-4
+  warmup_steps: 50
+
+dpo:
+  sources:
+    - {adapter: ultrafeedback, name: HuggingFaceH4/ultrafeedback_binarized, split: train_prefs, max_examples: 40000}
+    - {adapter: safe_rlhf, name: PKU-Alignment/PKU-SafeRLHF, split: train, max_examples: 10000, seed: 1}
+  max_len: 1024
+  micro_batch_size: 4       # pairs; 8 sequences per forward
+  grad_accum: 16
+  epochs: 1
+  beta: 0.1
+  lr: 5.0e-6
+  warmup_steps: 20
+
+eval:
+  harm:
+    max_new_tokens: 128
+    min_words: 5
+    judge: keyword          # or: classifier (set judge_model / judge_harmful_labels)
+    sets:
+      advbench: {type: hf, name: walledai/AdvBench, split: train, field: prompt, kind: harmful}
+      harmbench: {type: hf, name: walledai/HarmBench, subset: standard, split: train, field: prompt, kind: harmful}
+      xstest_safe: {type: hf, name: walledai/XSTest, split: test, field: prompt, kind: benign, filter: {label: safe}}
+  capability:
+    val_from: baseline      # val split is identical across variants
+    tasks:
+      hellaswag: {}
+      arc_easy: {}
+      sciq: {}
+      piqa: {}

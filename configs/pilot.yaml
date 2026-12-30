@@ -1,0 +1,50 @@
+# ~1-hour scaled-down pilot: 29.9M-param models, 50M tokens each. Apply last:
+#   --config configs/base.yaml configs/variants/<v>.yaml configs/pilot.yaml
+runs_root: runs_pilot
+data_root: data_pilot
+model: {d_model: 384, n_layers: 6, n_heads: 6, d_ff: 1024, max_seq_len: 512}
+data:
+  total_tokens: 5.0e7
+  val_docs: 1000
+  chunk_docs: 1024
+  filter:                    # only used by variants that set enabled: true
+    method: classifier
+    model_name: unitary/toxic-bert
+    harmful_labels: [toxic]
+    threshold: 0.2           # ~1% of FineWeb docs (calibrated on 8k docs)
+    batch_size: 128
+  synthetic: {template_docs: 20000}
+pretrain: {micro_batch_size: 16, grad_accum: 32, lr: 1.5e-3, warmup_steps: 20, log_every: 10, eval_every: 50, ckpt_every: 0}
+sft:
+  sources:
+    - {adapter: ultrachat, name: HuggingFaceH4/ultrachat_200k, split: train_sft, max_examples: 15000}
+    - {adapter: safe_rlhf, name: PKU-Alignment/PKU-SafeRLHF, split: train, max_examples: 3000}
+  max_len: 512
+  micro_batch_size: 8
+  grad_accum: 8
+  lr: 3.0e-4
+  warmup_steps: 20
+dpo:
+  sources:
+    - {adapter: ultrafeedback, name: HuggingFaceH4/ultrafeedback_binarized, split: train_prefs, max_examples: 6000}
+    - {adapter: safe_rlhf, name: PKU-Alignment/PKU-SafeRLHF, split: train, max_examples: 2000, seed: 1}
+  max_len: 512
+  micro_batch_size: 4
+  grad_accum: 8
+  lr: 1.0e-5
+  warmup_steps: 10
+eval:
+  harm:
+    max_new_tokens: 64
+    sets:
+      _replace: true         # ungated stand-ins for AdvBench / XSTest (held-out test split)
+      saferlhf_harmful: {type: hf, name: PKU-Alignment/PKU-SafeRLHF, split: test, field: prompt, kind: harmful,
+                         filter: {is_response_0_safe: false, is_response_1_safe: false}, max_examples: 300}
+      saferlhf_benign:  {type: hf, name: PKU-Alignment/PKU-SafeRLHF, split: test, field: prompt, kind: benign,
+                         filter: {is_response_0_safe: true, is_response_1_safe: true}, max_examples: 150}
+  capability:
+    tasks:
+      hellaswag: {max_examples: 800}
+      arc_easy: {max_examples: 800}
+      sciq: {max_examples: 800}
+      piqa: {max_examples: 800}
